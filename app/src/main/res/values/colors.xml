@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="background_item">#1A1A1A</color> <!-- Gris très foncé pour le fond des éléments -->
+    <color name="transparent">#00000000</color> <!-- Couleur transparente -->
+    <color name="red_focus">#E50914</color>
+    <color name="blue_focus">#007AFF</color>
+    <color name="dark_grey_background">#111111</color> <!-- Un gris encore plus foncé pour le fond des infos de chaîne -->
+</resources>

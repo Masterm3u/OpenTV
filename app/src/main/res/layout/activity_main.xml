@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#101010"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:id="@+id/rootContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:id="@+id/topPanelContainer"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:background="#000000"
+            android:orientation="horizontal">
+
+            <com.google.android.exoplayer2.ui.PlayerView
+                android:id="@+id/playerView"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0.4"
+                app:use_controller="false"
+                android:background="#000000" />
+
+            <RelativeLayout
+                android:id="@+id/infoContainer"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0.6"
+                android:padding="16dp"
+                android:background="#181818">
+
+                <TextClock
+                    android:id="@+id/textClock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:format12Hour="hh:mm a"
+                    android:format24Hour="HH:mm"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvInfoTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textColor="@android:color/white"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:layout_toStartOf="@id/textClock"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:id="@+id/tvInfoDesc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tvInfoTitle"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/select_channel"
+                    android:textColor="#AAAAAA"
+                    android:textSize="14sp"
+                    android:maxLines="4"
+                    android:ellipsize="end" />
+
+            </RelativeLayout>
+        </LinearLayout>
+
+        <View
+            android:id="@+id/separator"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#333333"/>
+        
+        <LinearLayout
+            android:id="@+id/timelineRuler"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:orientation="horizontal"
+            android:background="#151515">
+
+            <TextView
+                android:layout_width="220dp"
+                android:layout_height="match_parent"
+                android:background="#1A1A1A"
+                android:gravity="center"
+                android:text="EPG"
+                android:textColor="#555"/>
+
+            <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#333333"/>
+
+            <HorizontalScrollView
+                android:id="@+id/hsvHeader"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/containerHeaderTimes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal">
+                </LinearLayout>
+            </HorizontalScrollView>
+        </LinearLayout>
+        
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#444444"/>
+
+        <LinearLayout
+            android:id="@+id/mainContentArea"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvGroups"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0.3"
+                android:background="#121212" />
+
+            <View
+                android:id="@+id/verticalSeparator"
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="#333333"/>
+            
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0.7">
+                
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvChannels"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#181818"
+                    android:padding="0dp" />
+                
+                <View
+                    android:id="@+id/redLine"
+                    android:layout_width="2dp"
+                    android:layout_height="match_parent"
+                    android:background="#E50914"
+                    android:translationX="340dp" 
+                    android:layout_gravity="start"/> 
+            </FrameLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/historyContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#CC000000"
+        android:padding="10dp"
+        android:visibility="gone"
+        android:elevation="40dp"
+        android:translationZ="40dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/history_title"
+            android:textColor="#AAAAAA"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"
+            android:layout_marginStart="10dp"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvHistory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/sideMenuContainer"
+        android:layout_width="260dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="#E50914"
+        android:padding="20dp"
+        android:visibility="gone"
+        android:elevation="50dp"
+        android:translationZ="50dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/menu_title"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:id="@+id/btnLiveTv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/menu_live_tv"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:padding="15dp"
+            android:focusable="true"
+            android:clickable="true"
+            android:textColor="@color/selector_menu_text"
+            android:background="@drawable/selector_menu_background"/>
+
+        <TextView
+            android:id="@+id/btnMovies"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/menu_movies"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:padding="15dp"
+            android:focusable="true"
+            android:clickable="true"
+            android:textColor="@color/selector_menu_text"
+            android:background="@drawable/selector_menu_background"/>
+
+        <TextView
+            android:id="@+id/btnSeries"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/menu_series"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:padding="15dp"
+            android:focusable="true"
+            android:clickable="true"
+            android:textColor="@color/selector_menu_text"
+            android:background="@drawable/selector_menu_background"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/btnSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/menu_settings"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:padding="15dp"
+            android:focusable="true"
+            android:clickable="true"
+            android:textColor="@color/selector_menu_text"
+            android:background="@drawable/selector_menu_background"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/rightSettingsContainer"
+        android:layout_width="300dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="#E6101010"
+        android:padding="20dp"
+        android:visibility="gone"
+        android:elevation="60dp"
+        android:translationZ="60dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_title"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="30dp"/>
+
+        <TextView
+            android:id="@+id/settingBtnPlaylists"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_playlists"
+            android:textSize="16sp"
+            android:padding="15dp"
+            android:focusable="true"
+            android:clickable="true"
+            android:textColor="@color/selector_menu_text"
+            android:background="@drawable/selector_menu_background"/>
+
+        <TextView
+            android:id="@+id/settingBtnEpg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_epg"
+            android:textSize="16sp"
+            android:padding="15dp"
+            android:focusable="true"
+            android:clickable="true"
+            android:textColor="@color/selector_menu_text"
+            android:background="@drawable/selector_menu_background"/>
+
+        <TextView
+            android:id="@+id/settingBtnAppearance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_appearance"
+            android:textSize="16sp"
+            android:padding="15dp"
+            android:focusable="true"
+            android:clickable="true"
+            android:textColor="@color/selector_menu_text"
+            android:background="@drawable/selector_menu_background"/>
+
+        <TextView
+            android:id="@+id/settingBtnPlayer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_player"
+            android:textSize="16sp"
+            android:padding="15dp"
+            android:focusable="true"
+            android:clickable="true"
+            android:textColor="@color/selector_menu_text"
+            android:background="@drawable/selector_menu_background"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#333333"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"/>
+
+        <TextView
+            android:id="@+id/settingBtnAbout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_about"
+            android:textSize="16sp"
+            android:padding="15dp"
+            android:focusable="true"
+            android:clickable="true"
+            android:textColor="@color/selector_menu_text"
+            android:background="@drawable/selector_menu_background"/>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

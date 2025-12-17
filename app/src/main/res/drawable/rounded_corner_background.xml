@@ -1,0 +1,11 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Fond de la cellule -->
+    <item android:drawable="@color/background_item" />
+    <!-- Bordure arrondie -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="8dp"/>
+            <stroke android:width="2dp" android:color="@color/transparent" /> <!-- Bordure transparente par défaut -->
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">OpenTV</string>
+    <string name="select_channel">Sélectionnez une chaîne.</string>
+    <string name="history_title">Dernières chaînes regardées</string>
+    <string name="menu_title">Open TV</string>
+    <string name="menu_live_tv">📺  LIVE TV</string>
+    <string name="menu_movies">🎬  MOVIES</string>
+    <string name="menu_series">🍿  SERIES</string>
+    <string name="menu_settings">⚙️  SETTINGS</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_playlists">📂  Playlists</string>
+    <string name="settings_epg">📅  Guide TV (EPG)</string>
+    <string name="settings_appearance">🎨  Apparence</string>
+    <string name="settings_player">▶️  Lecteur</string>
+    <string name="settings_about">ℹ️  À propos</string>
+</resources>
